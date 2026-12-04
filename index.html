@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#071522" />
+    <meta name="color-scheme" content="dark" />
+    <title>SUDO IRAQ</title>
+    <meta name="description" content="SUDO IRAQ — technology built in Iraq." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23a5dde5' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23a5dde5'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="/Sudo-Iraq-/assets/index-C4IVKO0z.js"></script>
+    <link rel="stylesheet" crossorigin href="/Sudo-Iraq-/assets/index-BObYmkqy.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Loading screen: only covers the hero while essential textures stream in -->
+    <div class="loader" id="loader" role="status" aria-live="polite">
+      <div class="loader__inner">
+        <span class="loader__mark">SUDO&nbsp;IRAQ</span>
+        <div class="loader__bar"><span id="loader-fill"></span></div>
+        <span class="loader__pct"><span id="loader-pct">0</span>%</span>
+      </div>
+    </div>
+
+    <header class="nav" id="nav">
+      <a class="nav__logo" href="#" aria-label="SUDO IRAQ home"><i class="nav__mark" aria-hidden="true"></i>SUDO<span>·</span>IRAQ</a>
+      <nav class="nav__menu" aria-label="Primary">
+        <ul class="nav__links">
+          <li><a href="#main"><small>01</small>About</a></li>
+          <li><a href="#main"><small>02</small>Services</a></li>
+          <li><a href="#main"><small>03</small>Work</a></li>
+        </ul>
+      </nav>
+      <a class="nav__cta" href="#join"><span>Contact</span><i aria-hidden="true"></i></a>
+      <i class="nav__progress" aria-hidden="true"></i>
+    </header>
+
+    <!-- The track is the scroll distance of the film: the hero stays pinned (sticky) while the visitor
+         scrolls through it, and scroll progress drives every frame of the scene. -->
+    <div class="hero-track" id="hero-track">
+      <section class="hero" id="hero" aria-label="SUDO IRAQ introduction">
+        <div class="hero__stage" aria-hidden="true">
+          <canvas class="hero__canvas" id="earth-canvas"></canvas>
+          <img class="hero__fallback" id="hero-fallback" alt="" hidden />
+          <div class="hero__grade hero__grade--cool"></div>
+          <div class="hero__grade hero__grade--tint"></div>
+        </div>
+        <div class="hero__vignette" aria-hidden="true"></div>
+
+        <div class="hero__hud" aria-hidden="true">
+          <ol class="hero__chapters">
+            <li class="hero__chapter"><span>01</span>Orbit</li>
+            <li class="hero__chapter"><span>02</span>The Middle East</li>
+            <li class="hero__chapter"><span>03</span>Iraq</li>
+          </ol>
+          <p class="hero__readout">
+            <span id="hud-lat">33.04°N</span><span id="hud-lon">43.75°E</span><span id="hud-alt">ALT 3,950 KM</span>
+          </p>
+        </div>
+        <div class="hero__rail" aria-hidden="true"><span id="hero-progress"></span></div>
+
+        <!-- Arabic intro: five scenes on the scroll film, timed to the camera (src/hero/film.js SCENES). -->
+        <div class="hero__story" id="hero-story" lang="ar" dir="rtl">
+          <div class="hero__scene">
+            <p class="hero__scene-lead">العالم دا يتغيّر...</p>
+            <p class="hero__scene-line">والتكنولوجيا دا تفتح أبواب ما جانت تخطر على البال.</p>
+          </div>
+          <div class="hero__scene">
+            <p class="hero__scene-lead">كل يوم، تنولد فكرة جديدة...</p>
+            <p class="hero__scene-line">وكل فكرة ممكن تكون بداية لشي أكبر.</p>
+          </div>
+          <div class="hero__scene">
+            <p class="hero__scene-lead">وبين كل هاي التغيّرات...</p>
+            <p class="hero__scene-line">أكو عقول تطمح، تتعلم، وتبحث عن فرصتها حتى تصنع الفرق.</p>
+          </div>
+          <div class="hero__scene hero__scene--reveal">
+            <span class="hero__scene-mark" aria-hidden="true"></span>
+            <p class="hero__scene-lead">وهنا... العراق.</p>
+            <p class="hero__scene-line">بلد يمتلك عقول، طاقات، وشباب عندهم شغف يبنون بيه مستقبل مختلف.</p>
+          </div>
+          <div class="hero__scene">
+            <p class="hero__scene-lead">بس عدنا سؤال...</p>
+            <p class="hero__scene-line">شنو ممكن يصير إذا اجتمعت عقول العراق بمكان واحد؟</p>
+          </div>
+        </div>
+
+        <div class="hero__content" id="hero-content">
+          <div class="hero__mark">
+            <p class="hero__coords" data-reveal>
+              <span class="hero__dot"></span>33.04°N&nbsp;&nbsp;43.75°E
+            </p>
+            <h1 class="hero__title" aria-label="SUDO IRAQ">
+              <!-- Two stacked copies of the title: muted champagne (A) cross-fades into icy blue (B) with scroll.
+                   Cross-fading two pre-rasterised layers is far cheaper than repainting a gradient. -->
+              <span class="hero__title-layer hero__title-layer--a" aria-hidden="true">
+                <span class="hero__word">SUDO</span>
+                <span class="hero__word">IRAQ</span>
+              </span>
+              <span class="hero__title-layer hero__title-layer--b" aria-hidden="true">
+                <span class="hero__word">SUDO</span>
+                <span class="hero__word">IRAQ</span>
+              </span>
+            </h1>
+            <span class="hero__rule" aria-hidden="true"></span>
+          </div>
+          <p class="hero__lede" data-reveal>Technology, engineered in Iraq.</p>
+          <div class="hero__actions" data-reveal>
+            <a class="btn btn--primary" href="#main">Explore</a>
+            <a class="btn btn--ghost" href="#contact">Get in touch</a>
+          </div>
+        </div>
+
+        <a class="hero__scroll" href="#main" aria-label="Scroll to content" data-reveal>
+          <em>Scroll</em><i><span></span></i>
+        </a>
+        <div class="hero__shade" aria-hidden="true"></div>
+      </section>
+    </div>
+
+    <!-- Light doorway + our journey. A second pinned film that starts over the end of the hero: blackout,
+         two lines of light open a doorway, the light floods the frame and resolves into SUDO IRAQ's own
+         activity photos. Scrubbed by scroll (src/journey/journey.js); timings in JOURNEY there. -->
+    <div class="journey-track" id="journey-track">
+      <section class="journey" id="journey" aria-labelledby="journey-title">
+        <div class="journey__black" aria-hidden="true"></div>
+
+        <!-- 02–03 · light: two vertical lines, the light between them, bloom, faint rays. No door. -->
+        <div class="journey__open">
+          <div class="journey__door" aria-hidden="true">
+            <div class="journey__rays"></div>
+            <div class="journey__bloom"></div>
+            <div class="journey__fill"></div>
+            <div class="journey__beam journey__beam--r"></div>
+            <div class="journey__beam journey__beam--l"></div>
+          </div>
+          <div class="journey__say" lang="ar" dir="rtl">
+            <p class="journey__say-a">الأفكار وحدها ما تكفي...</p>
+            <p class="journey__say-b">لازم تتحول إلى واقع.</p>
+          </div>
+        </div>
+
+        <!-- 04 · the light resolves into the archive: index of the chapters, then the title. -->
+        <div class="journey__intro">
+          <ol class="journey__tiles" aria-hidden="true"></ol>
+          <div class="journey__heading">
+            <p class="journey__lead" lang="ar" dir="rtl">ومن هنا بدت رحلتنا...</p>
+            <h2 class="journey__title" id="journey-title">
+              <span>OUR JOURNEY</span><i aria-hidden="true"></i><span>SUDO IRAQ</span>
+            </h2>
+          </div>
+        </div>
+
+        <!-- One chapter per activity. data-media: real SUDO IRAQ photos / videos only, paths under
+             public/assets/. Comma-separated entries "path | caption | focus" (caption and focus optional);
+             all of them play as one looping reel while the chapter is on screen. Empty = typographic frame.
+             data-len: how long the chapter holds, in timeline units (default JOURNEY.chapterLen).
+             data-cover: designed index-tile cover when there is no photo (see coverArt in journey.js).
+             data-layout="cards": the photos as square cards with their captions under them, instead of a reel. -->
+        <div class="journey__chapters">
+          <!-- data-emblem: a partner's official logo, shown centred on the frame instead of photos. -->
+          <article class="journey__chapter" data-len="3.4" data-media=""
+            data-emblem="journey/nsa-logo.webp" data-emblem-alt="مستشارية الأمن القومي"
+            data-cover="logo | journey/nsa-logo.webp">
+            <div class="journey__chapter-copy">
+              <span class="journey__chapter-num">01</span>
+              <h3 lang="ar" dir="rtl">تنظيم المسابقات التقنية</h3>
+              <p>Organizing technology competitions</p>
+              <span class="journey__chapter-where" lang="ar" dir="rtl">ورشة ومسابقة بالتعاون مع مستشارية الأمن القومي</span>
+            </div>
+          </article>
+          <!-- Holds longer so the results can be read. -->
+          <article class="journey__chapter" data-media="" data-len="4.6" data-cover="stat | 37 | عالمياً من 6,744 فريق">
+            <div class="journey__chapter-copy">
+              <span class="journey__chapter-num">02</span>
+              <h3 lang="ar" dir="rtl">مسابقات الأمن السيبراني و CTF</h3>
+              <p>Cybersecurity competitions &amp; CTF events</p>
+              <span class="journey__chapter-where" lang="ar" dir="rtl">مسابقات شارك فيها فريق SUDO IRAQ</span>
+            </div>
+            <!-- Results as the team reported them. -->
+            <ol class="journey__results" lang="ar" dir="rtl">
+              <li class="journey__result">
+                <b class="journey__result-rank">37<small>عالمياً من 6,744 فريق</small></b>
+                <div class="journey__result-body">
+                  <h4 dir="ltr">Cyber Apocalypse CTF 2026 · The Salt Crown</h4>
+                  <span>Hack The Box · تموز 2026</span>
+                  <span>حلّ جميع التحديات <bdi dir="ltr">136 / 136</bdi> · <bdi>69,425</bdi> نقطة</span>
+                </div>
+              </li>
+              <li class="journey__result">
+                <b class="journey__result-rank">2<small>على العراق</small></b>
+                <div class="journey__result-body">
+                  <h4 dir="ltr">University CTF 2025</h4>
+                  <span>Hack The Box</span>
+                  <span>السادس عربياً · <bdi>78</bdi> عالمياً</span>
+                </div>
+              </li>
+              <li class="journey__result">
+                <b class="journey__result-rank">7<small>عالمياً من 71 فريق</small></b>
+                <div class="journey__result-body">
+                  <h4 dir="ltr">Global Ynov Partners CTF</h4>
+                  <span>powered by Hack The Box</span>
+                  <span><bdi dir="ltr">33 / 38</bdi> تحدي · <bdi>19,875</bdi> نقطة · أفضل لاعب في الفريق (MVP)</span>
+                </div>
+              </li>
+              <li class="journey__result">
+                <b class="journey__result-rank">3<small>على العراق</small></b>
+                <div class="journey__result-body">
+                  <h4>مسابقة وزارة الاتصالات</h4>
+                  <span>شارك أعضاء الفريق وحصدوا المركز الثالث على العراق</span>
+                </div>
+              </li>
+            </ol>
+          </article>
+          <article class="journey__chapter" data-len="3.8" data-layout="cards" data-media="
+            journey/warith-workshop.webp | ورشة جامعة وارث الأنبياء | 22% 50%,
+            journey/athar-workshop-4.webp | ورشة الذكاء الاصطناعي والأمن السيبراني · أثر الريادة | 50% 72%,
+            journey/athar-workshop-1.webp | ورشة الذكاء الاصطناعي والأمن السيبراني · أثر الريادة | 50% 72%,
+            journey/athar-workshop-3.webp | ورشة الذكاء الاصطناعي والأمن السيبراني · أثر الريادة | 50% 72%">
+            <div class="journey__chapter-copy">
+              <span class="journey__chapter-num">03</span>
+              <h3 lang="ar" dir="rtl">ورش العمل والتدريب التقني</h3>
+              <p>Workshops &amp; technical training</p>
+            </div>
+          </article>
+          <!-- Security research: advisories and CVEs credited to team members, as the team reported them.
+               Reserved CVEs carry the researcher's proposed score until CVE.org publishes one. -->
+          <article class="journey__chapter" data-media="" data-len="5.2" data-cover="stat | 16 | ثغرة أمنية مُفصح عنها">
+            <div class="journey__chapter-copy">
+              <span class="journey__chapter-num">04</span>
+              <h3 lang="ar" dir="rtl">المشاركة المجتمعية والإنجازات</h3>
+              <p>Community participation &amp; achievements</p>
+              <span class="journey__chapter-where" lang="ar" dir="rtl">ثغرات أمنية اكتشفها أعضاء الفريق وأُفصح عنها بمسؤولية</span>
+            </div>
+            <div class="journey__research" lang="ar" dir="rtl">
+              <div class="journey__research-stats">
+                <p class="journey__research-total"><b>16</b><span>ثغرة أمنية في مشاريع مفتوحة المصدر</span></p>
+                <ul class="journey__research-sev" dir="ltr">
+                  <li data-sev="critical"><b>2</b> Critical</li>
+                  <li data-sev="high"><b>7</b> High</li>
+                  <li data-sev="medium"><b>5</b> Medium</li>
+                  <li data-sev="low"><b>1</b> Low</li>
+                </ul>
+                <p class="journey__research-who"><span>شاكر <b>12</b></span><span>يوسف <b>4</b></span><span>+ كريدت analyst واحد</span></p>
+              </div>
+              <div class="journey__ticker">
+                <ol class="journey__vulns">
+                <li class="journey__vuln" data-kind="path" data-sev="critical">
+                  <a href="https://github.com/OpenMarshal/npm-WebDAV-Server/security/advisories/GHSA-x6wm-3hvg-6pqh" target="_blank" rel="noopener">
+                    <b class="journey__vuln-sev" dir="ltr">Critical <bdi>10.0</bdi></b>
+                    <span class="journey__vuln-main"><bdi class="journey__vuln-pkg" dir="ltr">webdav-server <small>npm</small></bdi><span>Path traversal</span></span>
+                    <span class="journey__vuln-meta"><bdi dir="ltr">GHSA-x6wm-3hvg-6pqh</bdi><span>شاكر</span></span>
+                  </a>
+                </li>
+                <li class="journey__vuln" data-kind="overflow" data-sev="critical">
+                  <a href="https://github.com/alanxz/rabbitmq-c/security/advisories/GHSA-hfjv-vcp3-39wh" target="_blank" rel="noopener">
+                    <b class="journey__vuln-sev" dir="ltr">Critical <bdi>9.8</bdi></b>
+                    <span class="journey__vuln-main"><bdi class="journey__vuln-pkg" dir="ltr">rabbitmq-c <small>C</small></bdi><span>Heap buffer overflow</span></span>
+                    <span class="journey__vuln-meta"><bdi dir="ltr">CVE-2026-61547</bdi><span>يوسف</span></span>
+                  </a>
+                </li>
+                <li class="journey__vuln" data-kind="path" data-sev="high">
+                  <a href="https://github.com/beatsbears/tarsafe/security/advisories/GHSA-58r7-5cr4-4ffr" target="_blank" rel="noopener">
+                    <b class="journey__vuln-sev" dir="ltr">High <bdi>8.1</bdi></b>
+                    <span class="journey__vuln-main"><bdi class="journey__vuln-pkg" dir="ltr">tarsafe <small>PyPI</small></bdi><span>هروب من مجلد الاستخراج</span></span>
+                    <span class="journey__vuln-meta"><bdi dir="ltr">GHSA-58r7-5cr4-4ffr</bdi><span>شاكر</span></span>
+                  </a>
+                </li>
+                <li class="journey__vuln" data-kind="path" data-sev="high">
+                  <a href="https://github.com/drengir1/security-research/tree/HEAD/advisories" target="_blank" rel="noopener">
+                    <b class="journey__vuln-sev" dir="ltr">High <bdi>8.1</bdi></b>
+                    <span class="journey__vuln-main"><bdi class="journey__vuln-pkg" dir="ltr">@tomjs/unzip-crx <small>npm</small></bdi><span>Path traversal على ويندوز</span></span>
+                    <span class="journey__vuln-meta"><bdi dir="ltr">CVE-2026-104575</bdi><em>محجوزة · تقييم مقترح</em><span>شاكر</span></span>
+                  </a>
+                </li>
+                <li class="journey__vuln" data-kind="ssrf" data-sev="high">
+                  <a href="https://github.com/lirantal/url-sheriff/security/advisories/GHSA-6gvx-vjgp-49x3" target="_blank" rel="noopener">
+                    <b class="journey__vuln-sev" dir="ltr">High <bdi>7.5</bdi></b>
+                    <span class="journey__vuln-main"><bdi class="journey__vuln-pkg" dir="ltr">url-sheriff <small>npm</small></bdi><span>حماية SSRF تفشل وتسمح بالطلب</span></span>
+                    <span class="journey__vuln-meta"><bdi dir="ltr">GHSA-6gvx-vjgp-49x3</bdi><span>شاكر</span></span>
+                  </a>
+                </li>
+                <li class="journey__vuln" data-kind="ssrf" data-sev="high">
+                  <a href="https://github.com/Kikobeats/is-local-address/security/advisories/GHSA-pv2m-3wr7-9vp8" target="_blank" rel="noopener">
+                    <b class="journey__vuln-sev" dir="ltr">High <bdi>7.5</bdi></b>
+                    <span class="journey__vuln-main"><bdi class="journey__vuln-pkg" dir="ltr">is-local-address <small>npm</small></bdi><span>تجاوز فحص loopback</span></span>
+                    <span class="journey__vuln-meta"><bdi dir="ltr">GHSA-pv2m-3wr7-9vp8</bdi><span>شاكر</span></span>
+                  </a>
+                </li>
+                <li class="journey__vuln" data-kind="dos" data-sev="high">
+                  <a href="https://github.com/alanxz/rabbitmq-c/security/advisories/GHSA-5fp7-wg2f-hhgp" target="_blank" rel="noopener">
+                    <b class="journey__vuln-sev" dir="ltr">High <bdi>7.5</bdi></b>
+                    <span class="journey__vuln-main"><bdi class="journey__vuln-pkg" dir="ltr">rabbitmq-c <small>C</small></bdi><span>استنزاف الذاكرة عن بُعد</span></span>
+                    <span class="journey__vuln-meta"><bdi dir="ltr">GHSA-5fp7-wg2f-hhgp</bdi><span>يوسف</span></span>
+                  </a>
+                </li>
+                <li class="journey__vuln" data-kind="ssrf" data-sev="high">
+                  <a href="https://github.com/drengir1/security-research/tree/HEAD/advisories" target="_blank" rel="noopener">
+                    <b class="journey__vuln-sev" dir="ltr">High <bdi>7.5</bdi></b>
+                    <span class="journey__vuln-main"><bdi class="journey__vuln-pkg" dir="ltr">private-ip <small>npm</small></bdi><span>تجاوز حماية SSRF</span></span>
+                    <span class="journey__vuln-meta"><bdi dir="ltr">CVE-2026-104576</bdi><em>محجوزة · تقييم مقترح</em><span>شاكر</span></span>
+                  </a>
+                </li>
+                <li class="journey__vuln" data-kind="ssrf" data-sev="high">
+                  <a href="https://github.com/drengir1/security-research/tree/HEAD/advisories" target="_blank" rel="noopener">
+                    <b class="journey__vuln-sev" dir="ltr">High <bdi>7.5</bdi></b>
+                    <span class="journey__vuln-main"><bdi class="journey__vuln-pkg" dir="ltr">ssrf-agent <small>npm</small></bdi><span>تجاوز حماية SSRF</span></span>
+                    <span class="journey__vuln-meta"><bdi dir="ltr">CVE-2026-104577</bdi><em>محجوزة · تقييم مقترح</em><span>شاكر</span></span>
+                  </a>
+                </li>
+                <li class="journey__vuln" data-kind="proto" data-sev="medium">
+                  <a href="https://github.com/drengir1/security-research/tree/HEAD/advisories" target="_blank" rel="noopener">
+                    <b class="journey__vuln-sev" dir="ltr">Medium <bdi>6.5</bdi></b>
+                    <span class="journey__vuln-main"><bdi class="journey__vuln-pkg" dir="ltr">nested-property <small>npm</small></bdi><span>Prototype pollution</span></span>
+                    <span class="journey__vuln-meta"><bdi dir="ltr">CVE-2026-104581</bdi><em>محجوزة · تقييم مقترح</em><span>شاكر</span></span>
+                  </a>
+                </li>
+                <li class="journey__vuln" data-kind="redirect" data-sev="medium">
+                  <a href="https://github.com/drengir1/security-research/tree/HEAD/advisories" target="_blank" rel="noopener">
+                    <b class="journey__vuln-sev" dir="ltr">Medium <bdi>6.1</bdi></b>
+                    <span class="journey__vuln-main"><bdi class="journey__vuln-pkg" dir="ltr">live-server <small>npm</small></bdi><span>Open redirect</span></span>
+                    <span class="journey__vuln-meta"><bdi dir="ltr">CVE-2026-104578</bdi><em>محجوزة · تقييم مقترح</em><span>شاكر</span></span>
+                  </a>
+                </li>
+                <li class="journey__vuln" data-kind="redirect" data-sev="medium">
+                  <a href="https://github.com/drengir1/security-research/tree/HEAD/advisories" target="_blank" rel="noopener">
+                    <b class="journey__vuln-sev" dir="ltr">Medium <bdi>6.1</bdi></b>
+                    <span class="journey__vuln-main"><bdi class="journey__vuln-pkg" dir="ltr">http-server <small>npm</small></bdi><span>Open redirect</span></span>
+                    <span class="journey__vuln-meta"><bdi dir="ltr">CVE-2026-104580</bdi><em>محجوزة · تقييم مقترح</em><span>شاكر</span></span>
+                  </a>
+                </li>
+                <li class="journey__vuln" data-kind="path" data-sev="medium">
+                  <a href="https://github.com/drengir1/security-research/tree/HEAD/advisories" target="_blank" rel="noopener">
+                    <b class="journey__vuln-sev" dir="ltr">Medium <bdi>5.3</bdi></b>
+                    <span class="journey__vuln-main"><bdi class="journey__vuln-pkg" dir="ltr">decompress-zip <small>npm</small></bdi><span>Path traversal (إصلاح ناقص)</span></span>
+                    <span class="journey__vuln-meta"><bdi dir="ltr">CVE-2026-104579</bdi><em>محجوزة · تقييم مقترح</em><span>شاكر</span></span>
+                  </a>
+                </li>
+                <li class="journey__vuln" data-kind="dos" data-sev="medium">
+                  <a href="https://github.com/open-webui/open-webui/security/advisories/GHSA-gfjp-5hc9-852r" target="_blank" rel="noopener">
+                    <b class="journey__vuln-sev" dir="ltr">Medium <bdi>5.3</bdi></b>
+                    <span class="journey__vuln-main"><bdi class="journey__vuln-pkg" dir="ltr">Open WebUI</bdi><span>ReDoS</span></span>
+                    <span class="journey__vuln-meta"><bdi dir="ltr">CVE-2026-109295</bdi><span>يوسف</span></span>
+                  </a>
+                </li>
+                <li class="journey__vuln" data-kind="path" data-sev="low">
+                  <a href="https://github.com/python-poetry/poetry/security/advisories/GHSA-cm45-jwqh-659g" target="_blank" rel="noopener">
+                    <b class="journey__vuln-sev" dir="ltr">Low</b>
+                    <span class="journey__vuln-main"><bdi class="journey__vuln-pkg" dir="ltr">poetry <small>PyPI</small></bdi><span>تجاوز إصلاح tar عبر symlink</span></span>
+                    <span class="journey__vuln-meta"><bdi dir="ltr">GHSA-cm45-jwqh-659g</bdi><em>مشتركة</em><span>شاكر</span></span>
+                  </a>
+                </li>
+                <li class="journey__vuln" data-kind="overflow" data-sev="unrated">
+                  <a href="https://github.com/yousif-IQ/CVE-2026-39259" target="_blank" rel="noopener">
+                    <b class="journey__vuln-sev" dir="ltr">—</b>
+                    <span class="journey__vuln-main"><bdi class="journey__vuln-pkg" dir="ltr">SmallerC <small>C</small></bdi><span>Stack overflow في scanf %s</span></span>
+                    <span class="journey__vuln-meta"><bdi dir="ltr">CVE-2026-39259</bdi><em>محجوزة · بلا تقييم بعد</em><span>يوسف</span></span>
+                  </a>
+                </li>
+                <li class="journey__vuln" data-kind="path" data-sev="credit">
+                  <a href="https://github.com/advisories/GHSA-jmr9-qjv8-65gv" target="_blank" rel="noopener">
+                    <b class="journey__vuln-sev" dir="ltr">High <bdi>8.1</bdi></b>
+                    <span class="journey__vuln-main"><bdi class="journey__vuln-pkg" dir="ltr">extract-zip <small>npm</small></bdi><span>كريدت analyst: ربط الباكج بالأدفايزري</span></span>
+                    <span class="journey__vuln-meta"><bdi dir="ltr">CVE-2026-56876</bdi><em>ليست اكتشافاً</em><span>شاكر</span></span>
+                  </a>
+                </li>
+                </ol>
+              </div>
+            </div>
+          </article>
+          <!-- Nurunim: the company the team founded. Copy drawn from https://nurunim.com/ (services and its listed work). -->
+          <article class="journey__chapter" data-media="" data-len="4.2" data-cover="logo | journey/nurunim-mark.svg | #ff3c00">
+            <div class="journey__chapter-copy">
+              <span class="journey__chapter-num">05</span>
+              <h3 lang="ar" dir="rtl">تأسيس شركة نورونيم</h3>
+              <p>Founding Nurunim</p>
+              <span class="journey__chapter-where" lang="ar" dir="rtl">شركة أسسها الفريق في بغداد · <bdi dir="ltr">nurunim.com</bdi></span>
+            </div>
+            <!-- The company showcase: the real screens of its products (from nurunim.com), and its four services. -->
+            <div class="journey__company" lang="ar" dir="rtl">
+              <div class="journey__company-pitch">
+                <p class="journey__company-name"><b dir="ltr">Nurunim</b><span>نورو: الضوء بالأكدية · نيم: الأول بالسومرية</span></p>
+                <h4 class="journey__company-head">نبني الشي اللي يحتاجه شغلك، <em>وذكاء اصطناعي يخدم زبونك.</em></h4>
+                <ol class="journey__services">
+                  <li><i aria-hidden="true">01</i><b>مواقع</b><span>موقع يعرّف بشغلك ويوصّل زبونك لك، ويشتغل زين على الموبايل.</span></li>
+                  <li><i aria-hidden="true">02</i><b>تطبيقات</b><span>تطبيق لزبائنك أو لفريقك، على الآيفون والأندرويد.</span></li>
+                  <li><i aria-hidden="true">03</i><b>أنظمة</b><span>نظام يرتّب شغلك من الداخل، حتى تخلص أسرع وبغلط أقل.</span></li>
+                  <li class="is-ai"><i aria-hidden="true">AI</i><b>ذكاء اصطناعي</b><span>موظف ذكي يرد على زبائنك بالسوشيال ميديا وإنت نايم، يسجّل طلباتهم، ويحوّل للموظف لمن يحتاج.</span></li>
+                </ol>
+                <a class="journey__company-link" href="https://nurunim.com/" target="_blank" rel="noopener"><span>نسمعك أول، نصممه بألوانك، نبنيه، ونبقى وياك بعد الإطلاق</span><bdi dir="ltr">nurunim.com ↗</bdi></a>
+              </div>
+              <ul class="journey__phones" aria-label="من أعمال نورونيم">
+                <li class="journey__phone"><figure><img src="/Sudo-Iraq-/assets/journey/nurunim-screen-athar.webp" alt="منصة أثر الريادة التعليمية" width="540" height="1136" loading="lazy" decoding="async"></figure><p><b>أثر الريادة</b><span>منصة تعليمية · بغداد</span></p></li>
+                <li class="journey__phone"><figure><img src="/Sudo-Iraq-/assets/journey/nurunim-screen-madar.webp" alt="تطبيق مدار لتأجير السيارات" width="540" height="1136" loading="lazy" decoding="async"></figure><p><b>مدار</b><span>تطبيق تأجير سيارات · <bdi dir="ltr">Google Play</bdi> و <bdi dir="ltr">App Store</bdi></span></p></li>
+                <li class="journey__phone is-ai"><figure><img src="/Sudo-Iraq-/assets/journey/nurunim-screen-hadir.webp" alt="حاضر، موظف خدمة الزبائن بالذكاء الاصطناعي" width="540" height="1136" loading="lazy" decoding="async"><em dir="ltr">AI</em></figure><p><b>حاضر</b><span>ذكاء اصطناعي · يرد على زبونك وإنت نايم</span></p></li>
+                <li class="journey__phone"><figure><img src="/Sudo-Iraq-/assets/journey/nurunim-screen-dkc.webp" alt="موقع مركز المعرفة الرقمية DKC" width="540" height="1136" loading="lazy" decoding="async"></figure><p><b dir="ltr">DKC</b><span>موقع منظمة · الاقتصاد الرقمي</span></p></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="journey__chrome" aria-hidden="true">
+          <span class="journey__eyebrow">Our journey</span>
+          <span class="journey__steps"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="journey__flood" aria-hidden="true"></div>
+      </section>
+    </div>
+
+    <main id="main" class="page">
+      <!-- The last door: the journey closes with the same lines of light it opened with, and the
+           question writes itself in the doorway. Scrubbed by scroll (src/finale/finale.js).
+           data-join on the button: the real join link (form / channel). Empty = not wired yet. -->
+      <section class="finale-track" id="join" aria-labelledby="finale-title">
+        <div class="finale">
+          <div class="finale__glow" aria-hidden="true"></div>
+          <div class="finale__door" aria-hidden="true">
+            <i class="finale__light"></i>
+            <i class="finale__beam finale__beam--l"></i>
+            <i class="finale__beam finale__beam--r"></i>
+          </div>
+          <div class="finale__say" lang="ar" dir="rtl">
+            <p class="finale__say-a">خمس فصول كتبناها.</p>
+            <p class="finale__say-b">والسادس ينتظر اسمك.</p>
+          </div>
+          <div class="finale__body">
+            <h2 class="finale__title" id="finale-title">
+              <svg class="finale__svg" viewBox="0 0 1000 200" aria-hidden="true">
+                <defs>
+                  <linearGradient id="finale-feather" x1="0" x2="1" y1="0" y2="0">
+                    <stop offset="0" stop-color="#fff" stop-opacity="0" />
+                    <stop offset="1" stop-color="#fff" />
+                  </linearGradient>
+                  <mask id="finale-ink" maskUnits="userSpaceOnUse" x="-5000" y="-5000" width="10000" height="10000">
+                    <rect class="finale__wipe" x="-5000" y="-5000" width="10000" height="10000" fill="#fff" />
+                    <rect class="finale__feather" x="-5000" y="-5000" width="0" height="10000" fill="url(#finale-feather)" />
+                  </mask>
+                </defs>
+                <text class="finale__write" x="500" y="140" text-anchor="middle" direction="rtl" mask="url(#finale-ink)">تحب تكون جزء منا؟</text>
+                <line class="finale__pen" x1="0" x2="0" y1="0" y2="0" />
+              </svg>
+              <span class="finale__sr" lang="ar" dir="rtl">تحب تكون جزء منا؟</span>
+            </h2>
+            <p class="finale__lede" lang="ar" dir="rtl">
+              إذا تحب تفهم شلون تنكسر الأشياء حتى تعرف شلون تحميها، فالفصل الجاي مكتوب باسمك.
+            </p>
+            <div class="finale__actions">
+              <a class="finale__cta" href="#join" data-join="" lang="ar" dir="rtl">
+                <span>افتح الباب</span><i aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        <span>© SUDO IRAQ</span>
+        <span class="footer__credits">
+          Imagery: NASA Blue Marble &amp; VIIRS Black Marble (NASA GIBS) · Terrain: AWS Terrain Tiles ·
+          Clouds: Solar System Scope (CC BY 4.0) · Borders: Natural Earth
+        </span>
+      </footer>
+    </main>
+
+  </body>
+</html>
