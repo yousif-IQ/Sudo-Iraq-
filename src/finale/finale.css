@@ -1,0 +1,250 @@
+/* --------------------------------------------------------------- the last door (finale.js)
+   A pinned scroll scene after the journey: the same lines of light that opened the journey rise again,
+   part, flash, and settle into a quiet doorway, and the invitation draws itself inside it.
+   CSS defaults are the end state, so the still (reduced motion) needs no script. */
+.finale-track {
+  position: relative;
+  height: 340vh;
+  height: 340svh;
+}
+.finale {
+  --door-half: clamp(150px, 27vw, 470px);
+  --door-h: 74svh;
+  --rise: 0.55;
+  --open: 1;
+  --flash: 0;
+  --glow: 0.45;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #000;
+}
+.finale > * {
+  position: absolute;
+}
+
+/* the light */
+.finale__glow {
+  inset: -20%;
+  background:
+    radial-gradient(ellipse 34% 46% at 50% 50%, rgba(255, 255, 255, 0.16), transparent 70%),
+    radial-gradient(ellipse 60% 70% at 50% 50%, rgba(56, 166, 181, 0.14), transparent 72%);
+  opacity: var(--glow);
+  pointer-events: none;
+}
+.finale__door {
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: var(--door-h);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.finale__door > * {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent);
+}
+.finale__beam {
+  left: -48px;
+  width: 96px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.03) 22%,
+    rgba(255, 255, 255, 0.12) 38%,
+    rgba(255, 255, 255, 0.42) 46.5%,
+    #fff 48.9%,
+    #fff 51.1%,
+    rgba(255, 255, 255, 0.42) 53.5%,
+    rgba(255, 255, 255, 0.12) 62%,
+    rgba(255, 255, 255, 0.03) 78%,
+    transparent
+  );
+  opacity: var(--rise);
+  will-change: transform, opacity;
+}
+.finale__beam--l {
+  transform: translateX(calc(var(--open) * var(--door-half) * -1)) scaleY(var(--rise));
+}
+.finale__beam--r {
+  transform: translateX(calc(var(--open) * var(--door-half))) scaleY(var(--rise));
+}
+.finale__light {
+  left: calc(var(--door-half) * -1);
+  width: calc(var(--door-half) * 2);
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, #fff 0%, rgba(235, 248, 250, 0.85) 38%, rgba(165, 221, 229, 0.28) 72%, transparent 100%);
+  -webkit-mask-image: none;
+  mask-image: none;
+  transform: scaleX(var(--open));
+  opacity: calc(var(--flash) * 0.8);
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+/* the two sentences in the dark */
+.finale__say {
+  inset: 0 var(--gutter);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.4em;
+  text-align: center;
+  font-family: var(--arabic);
+  font-weight: 300;
+  font-size: clamp(1.5rem, 3.4vw, 2.8rem);
+  line-height: 1.4;
+  color: #fff;
+  visibility: hidden; /* the still shows the invitation only */
+}
+.finale__say p {
+  margin: 0;
+}
+.finale__say-b {
+  color: var(--ice);
+}
+
+/* the invitation, inside the doorway */
+.finale__body {
+  left: 50%;
+  top: 50%;
+  width: min(calc(var(--door-half) * 2 - 96px), 640px);
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  gap: clamp(20px, 3.4svh, 36px);
+  text-align: center;
+}
+.finale__title {
+  width: 100%;
+  margin: 0;
+  font-weight: inherit;
+}
+.finale__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+/* the question: one line, written right to left by finale.js (the mask), then left to rest */
+.finale__write {
+  font-family: var(--arabic);
+  font-weight: 500;
+  font-size: 120px;
+  fill: var(--ink);
+  stroke: var(--ice);
+  stroke-width: 0.8;
+  stroke-opacity: 0.35;
+  paint-order: stroke;
+}
+.finale__pen {
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0;
+  filter: drop-shadow(0 0 6px var(--ice)) drop-shadow(0 0 18px rgba(165, 221, 229, 0.6));
+}
+.finale__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.finale__lede {
+  max-width: 34ch;
+  margin: 0;
+  font-family: var(--arabic);
+  font-weight: 300;
+  font-size: clamp(0.98rem, 1.25vw, 1.18rem);
+  line-height: 1.9;
+  color: var(--muted);
+}
+.finale__actions {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin-top: clamp(4px, 1svh, 12px);
+}
+.finale__cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 26px 12px 12px;
+  border-radius: 999px;
+  background: #eef2f8;
+  color: #020308;
+  font-family: var(--arabic);
+  font-weight: 600;
+  font-size: 1.02rem;
+  text-decoration: none;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4), 0 0 40px rgba(165, 221, 229, 0.25);
+  transition: box-shadow 0.4s var(--ease), transform 0.4s var(--ease);
+}
+/* arrow in a dark disc, pointing the reading direction (left); it steps forward on hover */
+.finale__cta i {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #020308;
+}
+.finale__cta i::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-top: 1.5px solid #eef2f8;
+  border-left: 1.5px solid #eef2f8;
+  transform: translateX(1px) rotate(-45deg);
+  transition: transform 0.4s var(--ease);
+}
+.finale__cta:hover,
+.finale__cta:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px #fff, 0 0 70px rgba(165, 221, 229, 0.5);
+}
+.finale__cta:hover i::before,
+.finale__cta:focus-visible i::before {
+  transform: translateX(-1px) rotate(-45deg);
+}
+.finale__cta:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 4px;
+}
+@media (max-width: 720px) {
+  .finale {
+    --door-half: 46vw;
+    --door-h: 84svh;
+  }
+  .finale__body {
+    width: calc(100vw - 2 * var(--gutter) - 24px);
+  }
+  .finale__lede {
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+}
+
+/* No scroll film: a plain still, the doorway already open. */
+.finale-track.is-static {
+  height: auto;
+}
+.finale-track.is-static .finale {
+  position: relative;
+  min-height: 100svh;
+}
+@media (prefers-reduced-motion: reduce) {
+  .finale__cta,
+  .finale__cta i::before {
+    transition: none;
+  }
+}
